@@ -110,8 +110,9 @@ def analyse():
         log.exception("Inference failed")
         return jsonify({'error': 'Failed to process image.'}), 500
 
-    if not candidates:
-        return jsonify({"html":
+    # The classifier always adds its own low-score guesses, so an empty list is not enough to check.
+    if not any(r.matched for r in candidates):
+        return jsonify({"predictions": [], "html":
             "<h3>No confident match</h3>"
             "<p>This image did not match any known species above the similarity "
             "threshold. Try a clearer, well-lit photo of a single fish.</p>"})

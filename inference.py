@@ -32,6 +32,7 @@ class PredictionResult:
     species_id: int
     distance: float
     accuracy: float
+    matched: bool  # False for guesses with a placeholder score instead of a similar database image
     image_id: Optional[int]
     annotation_id: Optional[int]
     drawn_fish_id: Optional[int]
@@ -149,6 +150,7 @@ class EmbeddingClassifier:
                     species_id=self.label_to_species_id[label],
                     distance=float(data['similarity']),
                     accuracy=float(data['similarity'] / data['times']),
+                    matched=has_idx,
                     image_id=self.image_ids[index] if has_idx else None,
                     annotation_id=self.annotation_ids[index] if has_idx else None,
                     drawn_fish_id=self.drawn_fish_ids[index] if has_idx else None,
