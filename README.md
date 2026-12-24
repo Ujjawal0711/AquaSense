@@ -1,5 +1,7 @@
 # 🐟 AquaSense — AI Fish Species Identification
 
+[![Tests](https://github.com/Ujjawal0711/AquaSense/actions/workflows/tests.yml/badge.svg)](https://github.com/Ujjawal0711/AquaSense/actions/workflows/tests.yml)
+
 AquaSense identifies fish species from an uploaded image using a deep metric-learning
 model and fast nearest-neighbour search. It runs entirely on a local machine: a Flask
 server handles the web UI and image uploads, and inference is performed in-process by a
