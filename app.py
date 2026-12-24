@@ -1,6 +1,7 @@
 import base64
 import binascii
 import io
+import json
 import logging
 import os
 from html import escape
@@ -28,6 +29,9 @@ config = {
 }
 
 TOP_K = 5
+
+with open(os.path.join(BASE_DIR, "labels.json"), encoding="utf-8") as f:
+    SPECIES = sorted(json.load(f))
 
 
 def _load_classifier():
@@ -70,7 +74,7 @@ def ai_page():
 @app.route('/library')
 def library():
     # File is Library.html; lowercase name 404s on case-sensitive filesystems.
-    return render_template('Library.html')
+    return render_template('Library.html', species=SPECIES)
 
 
 @app.route('/health')

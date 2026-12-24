@@ -94,3 +94,10 @@ def test_missing_model_is_reported(client, photo):
 @pytest.mark.parametrize("path", ["/", "/ai", "/library"])
 def test_pages_load(client, path):
     assert client.get(path).status_code == 200
+
+
+def test_library_lists_every_species(client):
+    page = client.get("/library").get_data(as_text=True)
+    assert len(aquasense.SPECIES) == 639
+    assert page.count("<li ") == 639
+    assert "Salmo trutta" in page

@@ -9,9 +9,35 @@
 </head>
 <body class="text-white font-sans flex flex-col min-h-screen">
     <header class="bg-gray-900/50 backdrop-blur-sm sticky top-0 z-50"><nav class="container mx-auto px-6 py-4 flex justify-between items-center"><a href="/" class="text-xl font-bold">Ocean Research Platform</a><a href="/" class="text-blue-400 hover:text-blue-300 transition-colors">&larr; Back to Home</a></nav></header>
-    <main class="container mx-auto px-6 py-16 flex-grow text-center">
+    <main class="container mx-auto px-6 py-16 flex-grow">
         <h1 class="text-4xl font-extrabold mb-4">Species Library</h1>
-        <p class="text-lg text-gray-400">The species library is coming soon. In the meantime, try the <a href="/ai" class="text-blue-400 hover:text-blue-300">AI species identifier</a>.</p>
+        <p class="text-lg text-gray-400 mb-8">The {{ species|length }} species and hybrids that the <a href="/ai" class="text-blue-400 hover:text-blue-300">AI species identifier</a> can recognise.</p>
+        <label for="search" class="block text-sm text-gray-300 mb-2">Search by scientific name</label>
+        <input id="search" type="search" autocomplete="off" placeholder="e.g. Salmo" class="w-full max-w-md rounded-lg bg-gray-900 border border-gray-600 px-4 py-2 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400">
+        <p id="count" role="status" class="text-sm text-gray-400 mt-3 mb-6">Showing {{ species|length }} of {{ species|length }}</p>
+        <ul id="species" class="grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+            {%- for name in species %}
+            <li class="italic border-b border-gray-800 py-2">{{ name }}</li>
+            {%- endfor %}
+        </ul>
     </main>
+    <script>
+        const search = document.getElementById('search');
+        const count = document.getElementById('count');
+        const items = [...document.querySelectorAll('#species li')];
+
+        function filterSpecies() {
+            const query = search.value.trim().toLowerCase();
+            let shown = 0;
+            for (const item of items) {
+                item.hidden = !item.textContent.toLowerCase().includes(query);
+                if (!item.hidden) shown += 1;
+            }
+            count.textContent = shown ? `Showing ${shown} of ${items.length}` : 'No species match your search';
+        }
+
+        search.addEventListener('input', filterSpecies);
+        filterSpecies();  // the browser may restore the text after going back
+    </script>
 </body>
 </html>
