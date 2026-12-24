@@ -68,6 +68,15 @@ python app.py
 The server runs at `http://127.0.0.1:5000`. Set `AQUASENSE_HOST=0.0.0.0` to expose it
 on your network and `PORT` to change the port.
 
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+The tests use a small made-up database, so they do not need `model.ckpt` or `database.pt`.
+
 ## Project Layout
 
 | File | Purpose |
@@ -78,6 +87,7 @@ on your network and `PORT` to change the port.
 | `database.py`, `models.py` | SQLAlchemy data layer for CMLRE otolith records |
 | `templates/` | Web UI (`index.html`, `AI.html`, `Library.html`) |
 | `labels.json` | Species id → label mapping |
+| `tests/` | Tests for the web server and the species search |
 
 ## Acknowledgments
 
