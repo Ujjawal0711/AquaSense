@@ -32,8 +32,8 @@ Recognition happens in two stages:
 
 The trained weights **`model.ckpt`** and the embedding database **`database.pt`** are
 **not distributed with this repository** — they are large and are gitignored
-(`*.ckpt`, `*.pt`). The app expects both files in the project root and will exit with a
-clear message if they are missing.
+(`*.ckpt`, `*.pt`). The app expects both files in the project root. Without them it still
+starts, but it can't identify fish.
 
 To run inference you need to supply them yourself, either by:
 - training the model on a fish dataset (this repo contains the **inference** pipeline;
